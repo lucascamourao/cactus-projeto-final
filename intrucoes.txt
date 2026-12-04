@@ -1,0 +1,73 @@
+INSTRUÇÕES DE EXECUÇÃO — CATÁLOGO DE ITENS
+
+1.  ARQUIVOS DO PROJETO
+
+O projeto utiliza o arquivo main.py, que contém o código-fonte do
+sistema. Os dados cadastrados são armazenados no arquivo catalogo.txt,
+criado automaticamente quando o programa é salvo pela primeira vez.
+
+2.  COMO EXECUTAR
+
+É necessário ter o Python 3 instalado.
+
+Abra o terminal na pasta onde está o arquivo main.py e execute:
+
+    python main.py
+
+Em alguns sistemas, pode ser necessário utilizar:
+
+    python3 main.py
+
+3.  COMO UTILIZAR O PROGRAMA
+
+Ao iniciar, o programa tenta carregar os itens existentes em
+catalogo.txt. Se o arquivo ainda não existir, uma coleção vazia será
+iniciada.
+
+O menu apresenta as seguintes opções:
+
+1 - Cadastrar item Permite informar o nome e a quantidade de um novo
+item. O identificador é gerado automaticamente pelo programa.
+
+2 - Listar itens Exibe todos os itens cadastrados, incluindo
+identificador, nome e quantidade.
+
+3 - Localizar item Solicita o identificador e apresenta os dados do item
+correspondente.
+
+4 - Alterar item Solicita o identificador do item e permite alterar seu
+nome ou sua quantidade.
+
+0 - Salvar e sair Grava os dados da coleção no arquivo catalogo.txt e
+encerra o programa.
+
+4.  ARMAZENAMENTO DOS DADOS
+
+Durante a execução, os itens ficam armazenados em uma matriz na memória
+do programa. As funções de cadastro, listagem, localização e alteração
+trabalham com essa matriz.
+
+O arquivo catalogo.txt é lido somente no início da execução e atualizado
+quando o usuário escolhe a opção “0 - Salvar e sair”.
+
+Cada item é armazenado em uma linha do arquivo, no seguinte formato:
+
+    identificador;nome;quantidade
+
+Exemplo:
+
+    1;Caderno;10
+    2;Caneta azul;25
+    3;Mochila escolar;3
+
+5.  OBSERVAÇÕES
+
+-   Informe um nome que não esteja vazio.
+-   A quantidade deve ser um número inteiro não negativo.
+-   Utilize o identificador apresentado pelo programa para localizar ou
+    alterar um item.
+-   Os nomes podem conter espaços.
+-   As alterações realizadas durante a execução permanecem apenas na
+    memória até que a opção “0 - Salvar e sair” seja selecionada.
+-   Se o programa for fechado sem utilizar essa opção, as alterações da
+    execução atual não serão gravadas no arquivo.
