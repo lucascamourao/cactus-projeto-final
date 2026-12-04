@@ -5,30 +5,60 @@ ARQUIVO = "catalogo.txt"
 def carregar():
     """Carrega os dados do arquivo para a matriz."""
     colecao = []
+    identificadores = []
 
     try:
         with open(ARQUIVO, "r", encoding="utf-8") as arquivo:
-            for linha in arquivo:
+            for numero_linha, linha in enumerate(arquivo, start=1):
                 dados = linha.strip().split(";")
 
-                identificador = int(dados[0])
-                nome = dados[1]
-                quantidade = int(dados[2])
+                if len(dados) != 3:
+                    print(f"Erro: dados inválidos na linha {numero_linha}.")
+                    return None
+
+                try:
+                    identificador = int(dados[0])
+                    nome = dados[1]
+                    quantidade = int(dados[2])
+                except ValueError:
+                    print(f"Erro: dados inválidos na linha {numero_linha}.")
+                    return None
+
+                if identificador <= 0 or nome.strip() == "" or quantidade < 0:
+                    print(f"Erro: dados inválidos na linha {numero_linha}.")
+                    return None
+
+                if identificador in identificadores:
+                    print(f"Erro: identificador repetido na linha {numero_linha}.")
+                    return None
 
                 colecao.append([identificador, nome, quantidade])
+                identificadores.append(identificador)
 
     except FileNotFoundError:
         print("Arquivo não encontrado. Iniciando coleção vazia.")
+        return []
+
+    except (OSError, UnicodeError) as erro:
+        print("Não foi possível ler o arquivo:", erro)
+        return None
 
     return colecao
 
 
 def salvar(colecao):
     """Grava a matriz no arquivo TXT."""
-    with open(ARQUIVO, "w", encoding="utf-8") as arquivo:
-        for item in colecao:
-            linha = f"{item[0]};{item[1]};{item[2]}\n"
-            arquivo.write(linha)
+    try:
+        with open(ARQUIVO, "w", encoding="utf-8") as arquivo:
+            for item in colecao:
+                linha = f"{item[0]};{item[1]};{item[2]}\n"
+                arquivo.write(linha)
+
+        return True
+
+    except OSError as erro:
+        print("Não foi possível salvar os dados:", erro)
+        return False
 
 
 def cadastrar(colecao):
@@ -175,6 +205,11 @@ def main():
     # Carrega o arquivo uma única vez, no início.
     colecao = carregar()
 
+    if colecao is None:
+        print("Não foi possível iniciar o catálogo.")
+        print("O arquivo não será sobrescrito.")
+        return
+
     print(f"{len(colecao)} item(ns) carregado(s).")
 
     while True:
@@ -194,10 +229,12 @@ def main():
             colecao = alterar(colecao)
 
         elif opcao == "0":
-            # Salva a matriz uma única vez ao encerrar.
-            salvar(colecao)
-            print("Programa encerrado.")
-            break
+            if salvar(colecao):
+                print("Dados salvos com sucesso.")
+                print("Programa encerrado.")
+                break
+            else:
+                print("Tente salvar novamente.")
 
         else:
             print("Opção inválida. Tente novamente.")
