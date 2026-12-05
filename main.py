@@ -3,32 +3,53 @@ ARQUIVO = "catalogo.txt"
 
 # Funções auxiliares 
 def separar_campos(linha):
-    """Separa os campos sem dividir os caracteres escapados."""
-    campos = []
-    campo = ""
+    """
+    Separa os dados de uma linha do arquivo, preservando pontos e vírgulas 
+    que fazem parte do nome do item.
+    """
+
+    campos = [] # Lista que armazenará os campos separados.
+    campo = ""  # Variável que monta o texto de cada campo.
+
+    # Indica se o caractere anterior foi uma barra invertida.
     escape = False
 
+    # Percorre cada caractere da linha.
     for caractere in linha:
+
+        # Se o caractere anterior foi uma barra invertida...
         if escape:
-            if caractere != ";" and caractere != "\\":
+
+            # Verifica se o caractere atual é ; ou \.
+            # Se não for nenhum deles, o formato é inválido.
+            if (caractere != ";") and (caractere != "\\"):
                 return None
 
+            # Adiciona o caractere ao campo, sem tratá-lo como separador.
             campo += caractere
+
+            # Desativa o escape.
             escape = False
 
+        # Se encontrar uma barra invertida, ativa o escape.
         elif caractere == "\\":
             escape = True
 
+        # Se encontrar ;, significa que terminou um campo.
         elif caractere == ";":
             campos.append(campo)
             campo = ""
 
+        # Para qualquer outro caractere, adiciona ao campo.
         else:
             campo += caractere
 
+    # Se a linha terminar com uma barra invertida,
+    # significa que o escape ficou incompleto.
     if escape:
         return None
 
+    # Adiciona o último campo à lista.
     campos.append(campo)
 
     return campos
@@ -38,6 +59,7 @@ def preparar_nome(nome):
     """Prepara o nome para ser armazenado no arquivo."""
     nome = nome.replace("\\", "\\\\")
     nome = nome.replace(";", "\\;")
+    # OBS: O replace substitui todas as ocorrências de um texto por outro.
 
     return nome
 
@@ -65,10 +87,12 @@ def carregar():
     """Carrega os dados do arquivo para a matriz."""
     colecao = []
     identificadores = []
+    numero_linha = 0
 
     try:
         with open(ARQUIVO, "r", encoding="utf-8") as arquivo:
-            for numero_linha, linha in enumerate(arquivo, start=1):
+            for linha in arquivo:
+                numero_linha += 1
                 dados = separar_campos(linha.rstrip("\n"))
 
                 if dados is None or len(dados) != 3:
@@ -201,8 +225,6 @@ def alterar(colecao):
 
     opcao = input("Escolha uma opção: ")
 
-    # Dica. Um equivalente é:
-    # while opcao not in ("1", "2"):
     while True:
         if opcao == "1" or opcao == "2":
             break 
