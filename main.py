@@ -42,6 +42,25 @@ def preparar_nome(nome):
     return nome
 
 
+def ler_inteiro(mensagem, minimo=0):
+    """Solicita um número inteiro válido."""
+    while True:
+        valor = input(mensagem)
+
+        try:
+            numero = int(valor)
+
+            if numero < minimo:
+                print(f"Informe um número maior ou igual a {minimo}.")
+            else:
+                return numero
+
+        except ValueError:
+            print("Entrada inválida. Informe um número inteiro.")
+
+
+# Funções principais
+
 def carregar():
     """Carrega os dados do arquivo para a matriz."""
     colecao = []
@@ -112,14 +131,7 @@ def cadastrar(colecao):
         print("O nome não pode ficar vazio.")
         nome = input("Nome do item: ").strip()
 
-    quantidade = input("Quantidade: ")
-
-    # outra ideia de validar é filtrar para ser APENAS número positivo
-    while not quantidade.isdigit():
-        print("Informe uma quantidade inteira não negativa.")
-        quantidade = input("Quantidade: ")
-
-    quantidade = int(quantidade)
+    quantidade = ler_inteiro("Quantidade: ")
 
     identificador = 1
 
@@ -154,13 +166,7 @@ def listar(colecao):
 
 def localizar(colecao):
     """Localiza um item pelo identificador."""
-    identificador = input("Identificador: ")
-
-    while not identificador.isdigit():
-        print("Informe um identificador válido.")
-        identificador = input("Identificador: ")
-
-    identificador = int(identificador)
+    identificador = ler_inteiro("Identificador: ", 1)
 
     for item in colecao:
         if item[0] == identificador:
@@ -176,13 +182,7 @@ def localizar(colecao):
 
 def alterar(colecao):
     """Altera os dados de um item."""
-    identificador = input("Identificador do item: ")
-
-    while not identificador.isdigit():
-        print("Informe um identificador válido.")
-        identificador = input("Identificador do item: ")
-
-    identificador = int(identificador)
+    identificador = ler_inteiro("Identificador do item: ", 1)
 
     item_encontrado = False
 
@@ -221,13 +221,8 @@ def alterar(colecao):
 
     # mudar quantidade
     if opcao == "2":
-        quantidade = input("Nova quantidade: ")
-
-        while not quantidade.isdigit():
-            print("Informe uma quantidade inteira não negativa.")
-            quantidade = input("Nova quantidade: ")
-
-        item_encontrado[2] = int(quantidade)
+        quantidade = ler_inteiro("Nova quantidade: ")
+        item_encontrado[2] = quantidade
 
     print("Item atualizado com sucesso.")
 
