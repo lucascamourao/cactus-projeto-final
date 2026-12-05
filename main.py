@@ -1,6 +1,46 @@
 
 ARQUIVO = "catalogo.txt"
 
+# Funções auxiliares 
+def separar_campos(linha):
+    """Separa os campos sem dividir os caracteres escapados."""
+    campos = []
+    campo = ""
+    escape = False
+
+    for caractere in linha:
+        if escape:
+            if caractere != ";" and caractere != "\\":
+                return None
+
+            campo += caractere
+            escape = False
+
+        elif caractere == "\\":
+            escape = True
+
+        elif caractere == ";":
+            campos.append(campo)
+            campo = ""
+
+        else:
+            campo += caractere
+
+    if escape:
+        return None
+
+    campos.append(campo)
+
+    return campos
+
+
+def preparar_nome(nome):
+    """Prepara o nome para ser armazenado no arquivo."""
+    nome = nome.replace("\\", "\\\\")
+    nome = nome.replace(";", "\\;")
+
+    return nome
+
 
 def carregar():
     """Carrega os dados do arquivo para a matriz."""
@@ -10,9 +50,9 @@ def carregar():
     try:
         with open(ARQUIVO, "r", encoding="utf-8") as arquivo:
             for numero_linha, linha in enumerate(arquivo, start=1):
-                dados = linha.strip().split(";")
+                dados = separar_campos(linha.rstrip("\n"))
 
-                if len(dados) != 3:
+                if dados is None or len(dados) != 3:
                     print(f"Erro: dados inválidos na linha {numero_linha}.")
                     return None
 
@@ -51,7 +91,9 @@ def salvar(colecao):
     try:
         with open(ARQUIVO, "w", encoding="utf-8") as arquivo:
             for item in colecao:
-                linha = f"{item[0]};{item[1]};{item[2]}\n"
+                nome = preparar_nome(item[1])
+
+                linha = f"{item[0]};{nome};{item[2]}\n"
                 arquivo.write(linha)
 
         return True
@@ -59,7 +101,7 @@ def salvar(colecao):
     except OSError as erro:
         print("Não foi possível salvar os dados:", erro)
         return False
-
+    
 
 def cadastrar(colecao):
     """Cadastra um item na matriz."""
