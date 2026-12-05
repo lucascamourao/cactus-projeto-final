@@ -11,6 +11,8 @@ def carregar():
     try:
         with open(ARQUIVO, "r", encoding="utf-8") as arquivo:
             for linha in arquivo:
+                # Remove espaços e a quebra de linha das extremidades e separa os dados
+                # sempre que encontrar um ponto e vírgula (;).
                 dados = linha.strip().split(";")
 
                 identificador = int(dados[0])
@@ -28,8 +30,13 @@ def carregar():
 def salvar(colecao):
     """Grava a matriz no arquivo TXT."""
     with open(ARQUIVO, "w", encoding="utf-8") as arquivo:
+        # Percorre cada item cadastrado na matriz
         for item in colecao:
+            # Monta uma linha com o identificador, nome e quantidade,
+            # separados por ponto e vírgula.
             linha = f"{item[0]};{item[1]};{item[2]}\n"
+
+            # Escreve a linha no arquivo
             arquivo.write(linha)
 
 
@@ -38,6 +45,8 @@ def cadastrar(colecao):
     nome = input("Nome do item: ")
     quantidade = int(input("Quantidade: "))
 
+    # Gera o identificador com base na quantidade de itens cadastrados.
+    # O +1 faz com que a numeração comece em 1. Se estiver vazio, 0 + 1, o ID vira 1 pois é o primeiro. 
     identificador = len(colecao) + 1
 
     novo_item = [identificador, nome, quantidade]
